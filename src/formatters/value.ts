@@ -34,11 +34,6 @@ export function describeValue(value: unknown, depth = 0): string {
   return String(value);
 }
 
-function rowSource(value: Record<string, unknown>): Record<string, unknown> {
-  const content = value.untrusted_content;
-  return isRecord(content) && Array.isArray(content.rows) ? content : value;
-}
-
 function isCutList(value: Record<string, unknown>): boolean {
   return Array.isArray(value.items) && Object.keys(value).every((key) => key === "items" || key === TRUNCATED_KEY);
 }
@@ -49,10 +44,8 @@ export function tableRows(value: unknown): Record<string, unknown>[] | null {
   }
   if (!isRecord(value)) return null;
   if (isCutList(value)) return tableRows(value.items);
-  const source = rowSource(value);
-  const { rows } = source;
+  const { rows, columns } = value;
   if (!Array.isArray(rows) || rows.length === 0) return null;
-  const columns = source.columns ?? value.columns;
   if (Array.isArray(columns) && rows.every(Array.isArray)) {
     return rows.map((row) => Object.fromEntries(columns.map((column, index) => [String(column), row[index]])));
   }
@@ -68,8 +61,7 @@ function truncatedCount(marker: unknown): number {
 
 export function truncatedRows(value: unknown): number {
   if (!isRecord(value)) return 0;
-  const source = rowSource(value);
-  return truncatedCount(source[TRUNCATED_KEY]) + (source === value ? 0 : truncatedCount(value[TRUNCATED_KEY]));
+  return truncatedCount(value[TRUNCATED_KEY]);
 }
 
 export function toolTitle(name: string): string {

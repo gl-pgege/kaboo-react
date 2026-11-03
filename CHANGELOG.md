@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.14.1]
+
+### Changed
+
+- **Rows are read where a reply puts them.** `tableRows` and `truncatedRows`
+  read `rows`, `columns` and `_truncated` at the top level of a tool result;
+  results no longer wrap rows in `untrusted_content`.
+
 ## [0.14.0]
 
 ### Added

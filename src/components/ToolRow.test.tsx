@@ -56,12 +56,13 @@ describe("ToolRow", () => {
 });
 
 describe("MiniTable rows", () => {
-  it("finds rows under untrusted_content with their columns, and counts the rows left out", () => {
+  it("finds rows with their columns, and counts the rows left out", () => {
     const { container } = render(
       <ValueView
         value={{
           columns: ["region", "churn"],
-          untrusted_content: { rows: [["APAC", 0.071], ["Europe", 0.042]], _truncated: 40 },
+          rows: [["APAC", 0.071], ["Europe", 0.042]],
+          _truncated: 40,
           page: { total: 42 },
         }}
       />,
@@ -72,10 +73,8 @@ describe("MiniTable rows", () => {
     expect(screen.getByText("+40 more rows")).toBeInTheDocument();
   });
 
-  it("reads per-key _truncated counts and columns inside untrusted_content", () => {
-    render(
-      <ValueView value={{ untrusted_content: { columns: ["id"], rows: [["a"], ["b"]] }, _truncated: { rows: 3 } }} />,
-    );
+  it("reads per-key _truncated counts", () => {
+    render(<ValueView value={{ columns: ["id"], rows: [["a"], ["b"]], _truncated: { rows: 3 } }} />);
 
     expect(screen.getByText("+3 more rows")).toBeInTheDocument();
   });
