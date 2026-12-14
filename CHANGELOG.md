@@ -7,6 +7,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.14.3]
+
+### Fixed
+
+- **`KabooChat` keeps attachments.** Its composer sent through `useKabooSend`,
+  which bypassed `<CopilotChat>`'s own submit, so files attached to a message
+  were dropped. It now skips the open requests first and then hands the
+  message to CopilotChat's submit, which keeps attachments, its queue and its
+  run handling.
+
+### Added
+
+- **`KabooChatInput`** (from `@pgege/kaboo-react/copilotkit`): that composer,
+  for apps that pass their own `input` slots to `<CopilotChat>`, such as an
+  `addMenuButton`, and still want a new message to skip open requests.
+- **`useSkipOpenRequests`**: the skipping on its own, for any composer that
+  sends by itself.
+
 ## [0.14.2]
 
 ### Fixed

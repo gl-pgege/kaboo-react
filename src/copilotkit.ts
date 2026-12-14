@@ -10,5 +10,5 @@ export type { KabooInterruptHandlerProps } from "./integrations/KabooInterruptHa
 export { KabooToolRender } from "./integrations/KabooToolRender";
 export { RUN_ERROR_ACTIVITY } from "./integrations/runErrors";
 export { withSubagentLabel } from "./integrations/withSubagentLabel";
-export { KabooChat } from "./integrations/KabooChat";
+export { KabooChat, KabooChatInput } from "./integrations/KabooChat";
 export type { KabooChatProps } from "./integrations/KabooChat";

@@ -141,7 +141,8 @@ versions the turn made) is found under one of them.
 
 If the person sends a message while a question, request or approval waits, what
 was waiting is skipped and the agent answers the message. You do not need to
-block the composer: sending through `KabooChat` or `useKabooSend` answers each
+block the composer: sending through `KabooChat`, `KabooChatInput` (as a
+`<CopilotChat>` `input`), `useKabooSend` or `useSkipOpenRequests` answers each
 open request with "Skipped: the person sent a message instead of answering" and
 cancels each open approval in the same run as the new message.
 

@@ -8,7 +8,7 @@ import { useAskUserTool } from "./useAskUserTool";
 import { useRequestTool, type KabooRequestRenderProps } from "./useRequestTool";
 import { toolSchema } from "./schema";
 import { MOVED_ON_ANSWER } from "./openRequests";
-import { KabooChat } from "../integrations/KabooChat";
+import { KabooChat, KabooChatInput } from "../integrations/KabooChat";
 import { KabooActivityProvider } from "../context/ActivityProvider";
 
 type Script = (input: RunAgentInput) => BaseEvent[];
@@ -54,12 +54,13 @@ function asking(args: unknown): Script {
   ];
 }
 
-function Chat({ kaboo }: { kaboo?: boolean }) {
+function Chat({ kaboo }: { kaboo?: boolean | "input" }) {
   useAskUserTool();
+  if (kaboo === "input") return <CopilotChat agentId="lab" threadId="t1" input={KabooChatInput as never} />;
   return kaboo ? <KabooChat agentId="lab" threadId="t1" /> : <CopilotChat agentId="lab" threadId="t1" />;
 }
 
-function renderChat(scripts: Script[], kaboo = false) {
+function renderChat(scripts: Script[], kaboo: boolean | "input" = false) {
   inputs.length = 0;
   render(
     <CopilotKitProvider agents__unsafe_dev_only={{ lab: new ScriptedAgent(scripts) }}>
@@ -104,6 +105,19 @@ describe("useAskUserTool", () => {
 
   it("skips the open question when the person sends a new message from KabooChat", async () => {
     renderChat([asking({ questions: [{ question: "Which region?", options: ["Europe", "APAC"] }] })], true);
+    send("Revenue?");
+    await screen.findByLabelText("Europe");
+
+    send("Churn instead");
+
+    await waitFor(() => expect(inputs).toHaveLength(3));
+    expect(toolResults(inputs[1].messages)).toEqual([["q1", MOVED_ON_ANSWER]]);
+    const last = inputs[2].messages.at(-1);
+    expect([last?.role, last?.content]).toEqual(["user", "Churn instead"]);
+  });
+
+  it("skips the open question when KabooChatInput is a CopilotChat's composer", async () => {
+    renderChat([asking({ questions: [{ question: "Which region?", options: ["Europe", "APAC"] }] })], "input");
     send("Revenue?");
     await screen.findByLabelText("Europe");
 

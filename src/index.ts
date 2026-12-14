@@ -32,7 +32,7 @@ export type { ToolCallMeta } from "./context/ToolCallMeta";
 export { useActivity, useToolOutcome } from "./hooks/useActivity";
 export { RUN_ERROR_EVENT } from "./context/subagentFold";
 export { useDrill } from "./hooks/useDrill";
-export { useKabooSend } from "./hooks/useKabooSend";
+export { useKabooSend, useSkipOpenRequests } from "./hooks/useKabooSend";
 export { useAgentPresence, useAgentState, useLiveToolCalls } from "./hooks/canvas";
 export type { AgentPresence, LiveToolCall } from "./hooks/canvas";
 export type { KabooSendOptions, KabooUserContent } from "./hooks/useKabooSend";
