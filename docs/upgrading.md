@@ -9,6 +9,21 @@ agents send, and nothing it sends can be mistaken for an approval by an older
 agent. Features that span the stack light up once every piece is upgraded — see
 [Upgrading the stack](https://gl-pgege.github.io/kaboo-docs/start-here/#upgrading-the-stack).
 
+## 0.14.2
+
+**Who:** apps that style or wrap CopilotKit's message list.
+
+`KabooMessageView` now lays out the rows itself, with `KabooMessageList`,
+through CopilotKit's `children` render prop. A long thread is still virtualized,
+now keyed by message: CopilotKit keyed row heights by position, so a row added
+mid-list (a card before a finished turn's answer, a run error, an app's activity
+message) left later rows overlapping. The list keeps CopilotKit's scroll
+container, its pin to the bottom and the `copilotKitMessages` class names, so
+its styles still apply. Set `virtualize={{ threshold: 100 }}` to change when it
+starts, or `virtualize={false}` to draw every row.
+
+An app that patched `@copilotkit/react-core` to key rows can drop the patch.
+
 ## 0.14
 
 0.14 reads the status kaboo-workflows 0.34 puts on every tool result and the
@@ -43,7 +58,8 @@ Read `useToolOutcome(toolCallId)` instead; the fallback renderer gets the same
 
 A streaming run re-renders at most every 50 ms; pass `throttleMs={0}` to
 `KabooProvider` for one per event. `KabooMessageView` hands CopilotKit's list
-no children render prop, so a long thread is virtualized; the cards waiting for
+no children render prop, so a long thread is virtualized (0.14.2 lays the rows
+out itself, keyed by message; see above); the cards waiting for
 a reply and the run-start indicator render after the list, and CopilotKit's own
 cursor is hidden. A failed run adds a `kaboo-run-error` activity message to the
 list, so a `groupMessages` that handles activity messages sees it.

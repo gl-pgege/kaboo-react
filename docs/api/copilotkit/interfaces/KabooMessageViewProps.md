@@ -4,7 +4,7 @@
 
 # Interface: KabooMessageViewProps
 
-Defined in: [src/integrations/KabooMessageView.tsx:23](https://github.com/gl-pgege/kaboo-react/blob/main/src/integrations/KabooMessageView.tsx#L23)
+Defined in: [src/integrations/KabooMessageView.tsx:24](https://github.com/gl-pgege/kaboo-react/blob/main/src/integrations/KabooMessageView.tsx#L24)
 
 Props for [KabooMessageView](../variables/KabooMessageView.md): CopilotKit's message-view props plus per-view slot overrides.
 
@@ -3640,7 +3640,7 @@ Defined in: node\_modules/@types/react/index.d.ts:2900
 
 > `optional` **slots?**: [`KabooSlots`](../../index/interfaces/KabooSlots.md)
 
-Defined in: [src/integrations/KabooMessageView.tsx:28](https://github.com/gl-pgege/kaboo-react/blob/main/src/integrations/KabooMessageView.tsx#L28)
+Defined in: [src/integrations/KabooMessageView.tsx:29](https://github.com/gl-pgege/kaboo-react/blob/main/src/integrations/KabooMessageView.tsx#L29)
 
 Per-view [KabooSlots](../../index/interfaces/KabooSlots.md) overrides. Merged over the slots provided on
 `KabooProvider`; individual keys win over the provider's.
@@ -3797,6 +3797,35 @@ Defined in: node\_modules/@copilotkit/react-core/dist/copilotkit-Yz8qXx00.d.mts:
 #### Inherited from
 
 `CopilotChatMessageViewProps.userMessage`
+
+***
+
+### virtualize?
+
+> `optional` **virtualize?**: `boolean` \| \{ `threshold`: `number`; \}
+
+Defined in: [src/integrations/KabooMessageView.tsx:36](https://github.com/gl-pgege/kaboo-react/blob/main/src/integrations/KabooMessageView.tsx#L36)
+
+Whether long threads are virtualized: `true` (the default) after
+[VIRTUALIZE\_AFTER](../variables/VIRTUALIZE_AFTER.md) rows, `{ threshold }` after that many, `false`
+never. Rows are keyed by message, so a card or notice added mid-list keeps
+every row's height (see [KabooMessageList](../functions/KabooMessageList.md)).
+
+#### Union Members
+
+`boolean`
+
+***
+
+##### Type Literal
+
+\{ `threshold`: `number`; \}
+
+##### threshold
+
+> **threshold**: `number`
+
+Virtualize once the thread has more than this many rows.
 
 ***
 

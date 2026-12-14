@@ -863,6 +863,7 @@ __metadata:
   resolution: "@pgege/kaboo-react@workspace:."
   dependencies:
     "@copilotkit/react-core": "npm:1.79.1"
+    "@tanstack/react-virtual": "npm:^3.14.13"
     "@testing-library/dom": "npm:^10.4.2"
     "@testing-library/jest-dom": "npm:^7.0.1"
     "@testing-library/react": "npm:^16.3.3"

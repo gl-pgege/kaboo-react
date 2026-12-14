@@ -15,6 +15,7 @@ import { TurnBindingProvider } from "../context/TurnBinding";
 import { useKabooSlots, type KabooSlots } from "../context/KabooSlots";
 import { KabooAssistantMessage } from "./KabooAssistantMessage";
 import { KabooUserMessage } from "./KabooUserMessage";
+import { KabooMessageList, VIRTUALIZE_AFTER } from "./KabooMessageList";
 import { requestToolTest } from "../requests/openRequests";
 import { runErrorMessage } from "./runErrors";
 import type { RunError, StreamGroup } from "../types";
@@ -26,6 +27,18 @@ export interface KabooMessageViewProps extends CopilotChatMessageViewProps {
    * `KabooProvider`; individual keys win over the provider's.
    */
   slots?: KabooSlots;
+  /**
+   * Whether long threads are virtualized: `true` (the default) after
+   * {@link VIRTUALIZE_AFTER} rows, `{ threshold }` after that many, `false`
+   * never. Rows are keyed by message, so a card or notice added mid-list keeps
+   * every row's height (see {@link KabooMessageList}).
+   */
+  virtualize?:
+    | boolean
+    | {
+        /** Virtualize once the thread has more than this many rows. */
+        threshold: number;
+      };
 }
 
 type ChatMessage = NonNullable<CopilotChatMessageViewProps["messages"]>[number];
@@ -161,7 +174,7 @@ function bindTurns(
 
 const NoCursor = () => null;
 
-function KabooMessageViewImpl({ slots: slotOverrides, ...props }: KabooMessageViewProps) {
+function KabooMessageViewImpl({ slots: slotOverrides, virtualize = true, ...props }: KabooMessageViewProps) {
   const { groups, errorByRun } = useActivity();
   const { copilotkit } = useCopilotKit();
   const messageMeta = useMessageMeta();
@@ -190,6 +203,7 @@ function KabooMessageViewImpl({ slots: slotOverrides, ...props }: KabooMessageVi
     [shown, groups, runOf, streamRunOf],
   );
   const showStartIndicator = Boolean(props.isRunning) && !runStarted;
+  const threshold = virtualize === false ? false : virtualize === true ? VIRTUALIZE_AFTER : virtualize.threshold;
   const StartIndicator = slots.runStartIndicator;
 
   return (
@@ -200,7 +214,16 @@ function KabooMessageViewImpl({ slots: slotOverrides, ...props }: KabooMessageVi
         assistantMessage={KabooAssistantMessage as unknown as typeof CopilotChatAssistantMessage}
         userMessage={KabooUserMessage as unknown as typeof CopilotChatUserMessage}
         cursor={NoCursor as unknown as typeof CopilotChatMessageView.Cursor}
-      />
+      >
+        {({ messageElements, interruptElement }) => (
+          <KabooMessageList
+            elements={messageElements}
+            interrupt={interruptElement}
+            className={props.className}
+            virtualize={threshold}
+          />
+        )}
+      </CopilotChatMessageView>
       {pending.length > 0 && (
         <div className="kaboo-inline-cards">
           {pending.map(([groupId, group]) => (
@@ -238,8 +261,11 @@ function KabooMessageViewImpl({ slots: slotOverrides, ...props }: KabooMessageVi
  * "Thought for a few seconds" headers. A run that failed gets a notice after
  * its last message, with the run's error, so a failed turn is never blank.
  *
- * The list stays CopilotKit's own, so long threads are virtualized; pass
- * `groupMessages` or `transformMessages` to reshape it.
+ * CopilotKit renders the rows and {@link KabooMessageList} lays them out:
+ * long threads are virtualized, keyed by message rather than position, so a
+ * card or notice added mid-list never leaves rows overlapping (`virtualize`
+ * sets the threshold or turns it off). Pass `groupMessages` or
+ * `transformMessages` to reshape the rows.
  *
  * App-supplied {@link KabooSlots} (from `KabooProvider` or the `slots` prop)
  * plug in here: `runStartIndicator` replaces the bare cursor shown between

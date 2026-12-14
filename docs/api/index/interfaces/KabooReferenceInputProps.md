@@ -3667,7 +3667,7 @@ Defined in: node\_modules/@types/react/index.d.ts:2941
 
 ### positioning?
 
-> `optional` **positioning?**: `"static"` \| `"absolute"`
+> `optional` **positioning?**: `"absolute"` \| `"static"`
 
 Defined in: node\_modules/@copilotkit/react-core/dist/copilotkit-Yz8qXx00.d.mts:711
 
