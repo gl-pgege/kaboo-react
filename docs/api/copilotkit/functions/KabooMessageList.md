@@ -6,7 +6,7 @@
 
 > **KabooMessageList**(`__namedParameters`): `Element`
 
-Defined in: src/integrations/KabooMessageList.tsx:63
+Defined in: [src/integrations/KabooMessageList.tsx:63](https://github.com/gl-pgege/kaboo-react/blob/main/src/integrations/KabooMessageList.tsx#L63)
 
 The message list [KabooMessageView](../variables/KabooMessageView.md) draws in place of CopilotKit's.
 
