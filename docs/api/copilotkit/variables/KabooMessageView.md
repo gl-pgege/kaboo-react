@@ -6,7 +6,7 @@
 
 > `const` **KabooMessageView**: (`__namedParameters`) => `Element` & `object`
 
-Defined in: [src/integrations/KabooMessageView.tsx:262](https://github.com/gl-pgege/kaboo-react/blob/main/src/integrations/KabooMessageView.tsx#L262)
+Defined in: [src/integrations/KabooMessageView.tsx:288](https://github.com/gl-pgege/kaboo-react/blob/main/src/integrations/KabooMessageView.tsx#L288)
 
 Drop-in replacement for `CopilotChat`'s `messageView` that renders swarm/graph
 member cards **live, inside the chat, from the moment the first agent starts**
@@ -32,8 +32,11 @@ shows one thought block per stretch of thinking instead of a row of empty
 "Thought for a few seconds" headers. A run that failed gets a notice after
 its last message, with the run's error, so a failed turn is never blank.
 
-The list stays CopilotKit's own, so long threads are virtualized; pass
-`groupMessages` or `transformMessages` to reshape it.
+CopilotKit renders the rows and [KabooMessageList](../functions/KabooMessageList.md) lays them out:
+long threads are virtualized, keyed by message rather than position, so a
+card or notice added mid-list never leaves rows overlapping (`virtualize`
+sets the threshold or turns it off). Pass `groupMessages` or
+`transformMessages` to reshape the rows.
 
 App-supplied [KabooSlots](../../index/interfaces/KabooSlots.md) (from `KabooProvider` or the `slots` prop)
 plug in here: `runStartIndicator` replaces the bare cursor shown between

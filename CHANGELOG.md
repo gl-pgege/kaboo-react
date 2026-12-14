@@ -7,6 +7,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.14.2]
+
+### Fixed
+
+- **Long threads no longer overlap when a row is added mid-list.** CopilotKit
+  keyed a virtualized row's height by its position, so a card added before a
+  finished turn's answer, a run-error notice or an app's activity message gave
+  every later row its neighbour's height and stopped resize tracking on the row
+  after it. `KabooMessageView` now lays out the rows itself with the new
+  `KabooMessageList`, through CopilotKit's `children` render prop, virtualizing
+  past `VIRTUALIZE_AFTER` (50) rows and keyed by each row's own key. It keeps
+  CopilotKit's scroll container, pin to the bottom and class names.
+
+### Added
+
+- **`virtualize`** on `KabooMessageView`: `true` (the default), `{ threshold }`
+  or `false`.
+- **`@tanstack/react-virtual`** is now a dependency, the version range
+  CopilotKit already uses.
+
 ## [0.14.1]
 
 ### Changed
