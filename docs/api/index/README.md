@@ -153,6 +153,7 @@
 - [useMessageMeta](functions/useMessageMeta.md)
 - [useReferences](functions/useReferences.md)
 - [useRequestTool](functions/useRequestTool.md)
+- [useSkipOpenRequests](functions/useSkipOpenRequests.md)
 - [useToolCallMeta](functions/useToolCallMeta.md)
 - [useToolOutcome](functions/useToolOutcome.md)
 - [useToolRenderer](functions/useToolRenderer.md)

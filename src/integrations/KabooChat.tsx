@@ -35,8 +35,8 @@ export function KabooChatInput(props: CopilotChatInputProps) {
 
 /**
  * The chat panel: `<CopilotChat>` with kaboo's transcript, plus the drill-down
- * tabs and detail view for sub-agents. Its composer sends through
- * {@link useKabooSend}, so a new message skips any open request. Place it anywhere under
+ * tabs and detail view for sub-agents. Its composer skips any open request
+ * before it sends, as `useKabooSend` does. Place it anywhere under
  * `KabooProvider`, which can sit at the route so canvases beside the chat
  * share the agent.
  *

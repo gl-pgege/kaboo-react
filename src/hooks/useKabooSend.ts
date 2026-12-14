@@ -49,24 +49,6 @@ function newId(): string {
  * }
  * ```
  */
-/**
- * Skip the requests waiting for the person, the way {@link useKabooSend} does before it sends: each open
- * request gets the answer the person already gave it or a note that they moved on, and each open approval is
- * cancelled. Call it before handing a message to a composer that sends by itself, such as `<CopilotChat>`'s,
- * so its attachments and run handling stay its own.
- *
- * @param agentId - The agent whose requests to skip; the provider's agent when omitted.
- * @returns `skip()`, resolving once the requests are answered (at once when nothing waits).
- */
-export function useSkipOpenRequests(agentId?: string) {
-  const { copilotkit } = useCopilotKit();
-  const { agent: rendered } = useAgent({ ...(agentId ? { agentId } : {}), updates: [] });
-  return useCallback(async () => {
-    const agent = (rendered.agentId && copilotkit.getAgent(rendered.agentId)) || rendered;
-    await skipOpenRequests(copilotkit, agent);
-  }, [rendered, copilotkit]);
-}
-
 export function useKabooSend(agentId?: string) {
   const { copilotkit } = useCopilotKit();
   const { agent: rendered } = useAgent({ ...(agentId ? { agentId } : {}), updates: [] });
@@ -83,4 +65,22 @@ export function useKabooSend(agentId?: string) {
     },
     [rendered, copilotkit],
   );
+}
+
+/**
+ * Skip the requests waiting for the person, the way {@link useKabooSend} does before it sends: each open
+ * request gets the answer the person already gave it or a note that they moved on, and each open approval is
+ * cancelled. Call it before handing a message to a composer that sends by itself, such as `<CopilotChat>`'s,
+ * so its attachments and run handling stay its own.
+ *
+ * @param agentId - The agent whose requests to skip; the provider's agent when omitted.
+ * @returns `skip()`, resolving once the requests are answered (at once when nothing waits).
+ */
+export function useSkipOpenRequests(agentId?: string) {
+  const { copilotkit } = useCopilotKit();
+  const { agent: rendered } = useAgent({ ...(agentId ? { agentId } : {}), updates: [] });
+  return useCallback(async () => {
+    const agent = (rendered.agentId && copilotkit.getAgent(rendered.agentId)) || rendered;
+    await skipOpenRequests(copilotkit, agent);
+  }, [rendered, copilotkit]);
 }

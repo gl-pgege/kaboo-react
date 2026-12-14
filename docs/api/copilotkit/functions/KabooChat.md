@@ -6,11 +6,11 @@
 
 > **KabooChat**(`props`): `Element`
 
-Defined in: [src/integrations/KabooChat.tsx:43](https://github.com/gl-pgege/kaboo-react/blob/main/src/integrations/KabooChat.tsx#L43)
+Defined in: [src/integrations/KabooChat.tsx:57](https://github.com/gl-pgege/kaboo-react/blob/main/src/integrations/KabooChat.tsx#L57)
 
 The chat panel: `<CopilotChat>` with kaboo's transcript, plus the drill-down
-tabs and detail view for sub-agents. Its composer sends through
-[useKabooSend](../../index/functions/useKabooSend.md), so a new message skips any open request. Place it anywhere under
+tabs and detail view for sub-agents. Its composer skips any open request
+before it sends, as `useKabooSend` does. Place it anywhere under
 `KabooProvider`, which can sit at the route so canvases beside the chat
 share the agent.
 

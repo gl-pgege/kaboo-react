@@ -24,6 +24,7 @@
 
 - [KabooAssistantMessage](functions/KabooAssistantMessage.md)
 - [KabooChat](functions/KabooChat.md)
+- [KabooChatInput](functions/KabooChatInput.md)
 - [KabooInlineCards](functions/KabooInlineCards.md)
 - [KabooInterruptHandler](functions/KabooInterruptHandler.md)
 - [KabooMessageList](functions/KabooMessageList.md)
