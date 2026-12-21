@@ -1,7 +1,7 @@
 import type { ReactElement } from "react";
 import { AskUserSummary } from "../components/AskUserSummary";
 import { InterruptRenderer } from "../components/InterruptRenderer";
-import { parseAnswers, toFormQuestion } from "../formatters/askUser";
+import { normalizeQuestions, parseAnswers } from "../formatters/askUser";
 import { isCancelledResult } from "../formatters/output";
 import { ASK_USER_DESCRIPTION, ASK_USER_TOOL, askUserParameters, type AskUserArgs } from "./askUser";
 import { useRequestTool, type KabooRequestRenderProps } from "./useRequestTool";
@@ -27,7 +27,9 @@ export function AskUserPanel({
   answer,
   skip,
 }: KabooRequestRenderProps<AskUserArgs>): ReactElement | null {
-  const questions = args.questions.map(toFormQuestion);
+  // Arguments may still be streaming, or come from an older thread's single-question shape.
+  const questions = normalizeQuestions(args);
+  if (!questions.length) return null;
   if (status === "waiting") {
     return <InterruptRenderer reason={{ type: "form", questions }} onResolve={answer} onCancel={skip} />;
   }

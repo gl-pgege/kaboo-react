@@ -232,3 +232,19 @@ describe("useAskUserTool", () => {
     expect(await screen.findByText("Picked.")).toBeInTheDocument();
   });
 });
+
+describe("AskUserPanel", () => {
+  it("renders nothing, rather than crashing, while a call has no questions yet", async () => {
+    const { AskUserPanel } = await import("./useAskUserTool");
+    const props = { status: "complete", result: undefined, answer: () => {}, skip: () => {} } as unknown as KabooRequestRenderProps<never>;
+    const { container } = render(<AskUserPanel {...props} args={{} as never} />);
+    expect(container.innerHTML).toBe("");
+  });
+
+  it("shows an older thread's single question", async () => {
+    const { AskUserPanel } = await import("./useAskUserTool");
+    const props = { status: "complete", result: JSON.stringify({ "Which colour?": "Blue" }), answer: () => {}, skip: () => {} } as unknown as KabooRequestRenderProps<never>;
+    render(<AskUserPanel {...props} args={{ question: "Which colour?", options: ["Blue", "Red"] } as never} />);
+    expect(screen.getByText("Which colour?")).toBeTruthy();
+  });
+});
