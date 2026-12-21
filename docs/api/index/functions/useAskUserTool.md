@@ -6,7 +6,7 @@
 
 > **useAskUserTool**(`options?`): `void`
 
-Defined in: [src/requests/useAskUserTool.tsx:56](https://github.com/gl-pgege/kaboo-react/blob/main/src/requests/useAskUserTool.tsx#L56)
+Defined in: [src/requests/useAskUserTool.tsx:58](https://github.com/gl-pgege/kaboo-react/blob/main/src/requests/useAskUserTool.tsx#L58)
 
 Register `ask_user`, the question tool: an agent whose `client_tools` allow
 it asks the person short questions and waits for the answers, which come

@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.14.4]
+
+### Fixed
+
+- `AskUserPanel` no longer crashes the chat on an `ask_user` call without a `questions` list (arguments still streaming, or an older thread's single `question`): it shows the single question, or nothing until there is one.
+
 ## [0.14.3]
 
 ### Fixed
