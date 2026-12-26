@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.14.5]
+
+### Changed
+
+- Published by GitHub Actions with npm provenance (Trusted Publishing) instead of from a laptop: each release links to the commit and the run that built it. No code changes.
+
 ## [0.14.4]
 
 ### Fixed
