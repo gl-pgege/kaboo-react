@@ -160,3 +160,61 @@ describe("an app's own request kind with no renderer", () => {
     expect(onCancel).toHaveBeenCalled();
   });
 });
+
+describe("script run approval card", () => {
+  const card = {
+    title: "Run a command that changes things",
+    changes: [
+      {
+        command: "products update-many",
+        operation: "updateProducts",
+        description: "Change several products at once.",
+        flags: { from: "work/changes.jsonl", fields: "id price" },
+        repeated: false,
+        source: "command",
+        input: { path: "work/changes.jsonl", rows: 50, preview: ['{"id":"1","price":1170}'] },
+      },
+      { command: "orders refund", operation: "refundOrder", flags: { id: "1042" }, repeated: true, source: "/home/agent/work/refunds.py" },
+    ],
+    reads: ["products list"],
+    command: "python3 work/refunds.py && eos products update-many --from work/changes.jsonl",
+    scripts: { "/home/agent/work/refunds.py": "import subprocess" },
+  };
+  const scriptRun = (extra: Partial<ApprovalReason> = {}) =>
+    approval({ tool_name: "sandbox_run", kind: "script-run", card, scopes: ["once", "thread"], subject: { key: "script-run:refundOrder,updateProducts", label: "x" }, ...extra });
+
+  it("shows what the command will change, its inputs, what it reads and the script", () => {
+    renderCard(scriptRun(), { scopes: ["once", "thread"] });
+    expect(screen.getByText("Run a command that changes things")).toBeTruthy();
+    expect(screen.getByText("Change several products at once.")).toBeTruthy();
+    expect(screen.getByText("fields id price")).toBeTruthy();
+    expect(screen.getByText("From work/changes.jsonl: 50 rows")).toBeTruthy();
+    expect(screen.getByText("orders refund")).toBeTruthy();
+    expect(screen.getByText("may run many times (in a loop)")).toBeTruthy();
+    expect(screen.getByText("What it reads (1)")).toBeTruthy();
+    expect(screen.getByText("The command and its script")).toBeTruthy();
+    expect(screen.getByText("import subprocess")).toBeTruthy();
+    expect(screen.queryByText("View input")).toBeNull();
+    expect(screen.queryByText(/Applies to/)).toBeNull();
+  });
+
+  it("runs once, for the chat, or not at all", () => {
+    const first = renderCard(scriptRun(), { scopes: ["once", "thread"] });
+    fireEvent.click(screen.getByText("Always run scripts like this in this chat"));
+    expect(first.onResolve).toHaveBeenCalledWith({ status: "approved", scope: "thread" });
+  });
+
+  it("sends Don't run with the person's reason", () => {
+    const { onResolve } = renderCard(scriptRun());
+    fireEvent.click(screen.getByText("Don't run"));
+    fireEvent.change(screen.getByLabelText("Reason for denying"), { target: { value: "Not the refunds" } });
+    fireEvent.click(screen.getByText("Don't run"));
+    expect(onResolve).toHaveBeenCalledWith({ status: "cancelled", reason: "Not the refunds" });
+  });
+
+  it("falls back to the standard card when the card isn't a script run's", () => {
+    renderCard(approval({ kind: "script-run", card: { title: 1 } as never }));
+    expect(screen.getByText("View input")).toBeTruthy();
+    expect(screen.getByText("Approve")).toBeTruthy();
+  });
+});

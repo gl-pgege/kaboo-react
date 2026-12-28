@@ -4,7 +4,7 @@
 
 # Interface: RunError
 
-Defined in: [src/types.ts:351](https://github.com/gl-pgege/kaboo-react/blob/main/src/types.ts#L351)
+Defined in: [src/types.ts:398](https://github.com/gl-pgege/kaboo-react/blob/main/src/types.ts#L398)
 
 Why a run failed.
 
@@ -14,7 +14,7 @@ Why a run failed.
 
 > `optional` **code?**: `string`
 
-Defined in: [src/types.ts:355](https://github.com/gl-pgege/kaboo-react/blob/main/src/types.ts#L355)
+Defined in: [src/types.ts:402](https://github.com/gl-pgege/kaboo-react/blob/main/src/types.ts#L402)
 
 The error code, when the run gave one.
 
@@ -24,6 +24,6 @@ The error code, when the run gave one.
 
 > **message**: `string`
 
-Defined in: [src/types.ts:353](https://github.com/gl-pgege/kaboo-react/blob/main/src/types.ts#L353)
+Defined in: [src/types.ts:400](https://github.com/gl-pgege/kaboo-react/blob/main/src/types.ts#L400)
 
 The run's error message.

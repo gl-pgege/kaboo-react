@@ -1,6 +1,6 @@
 export type {
   ToolCall, TimelineEntry, StreamGroup, ActivityState, DrillState,
-  FormQuestion, ApprovalReason, FormReason, InterruptReason,
+  FormQuestion, ApprovalReason, FormReason, InterruptReason, ScriptRunCard,
   InterruptData, InterruptRendererProps, MessageMeta, TokenUsage,
   ApprovalScope, ApprovalSubject, ApprovalDecision, CustomRequestReason,
   ToolOutcome, RunError,
@@ -111,7 +111,8 @@ export { DrillDetailView } from "./components/DrillDetailView";
 export { MarkdownContent } from "./components/MarkdownContent";
 export { InterruptRenderer } from "./components/InterruptRenderer";
 export { ApprovalActions, useApprovalDecision } from "./components/ApprovalActions";
-export type { ApprovalDecisionControls } from "./components/ApprovalActions";
+export type { ApprovalDecisionControls, ApprovalLabels } from "./components/ApprovalActions";
+export { ScriptRunCardView, isScriptRunCard } from "./components/ScriptRunCard";
 export { PermissionList } from "./components/PermissionList";
 export type { PermissionListProps, RememberedPermission } from "./components/PermissionList";
 export { Timeline } from "./components/Timeline";

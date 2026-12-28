@@ -4,7 +4,7 @@
 
 # Interface: InterruptRendererProps\<R\>
 
-Defined in: [src/types.ts:172](https://github.com/gl-pgege/kaboo-react/blob/main/src/types.ts#L172)
+Defined in: [src/types.ts:219](https://github.com/gl-pgege/kaboo-react/blob/main/src/types.ts#L219)
 
 Props for a custom interrupt renderer supplied via `interruptRenderers`.
 Receives the reason plus resolve/cancel callbacks so a bespoke UI can drive
@@ -23,7 +23,7 @@ parameter, e.g. `InterruptRendererProps<FilesRequest>`.
 
 > **onCancel**: () => `void`
 
-Defined in: [src/types.ts:183](https://github.com/gl-pgege/kaboo-react/blob/main/src/types.ts#L183)
+Defined in: [src/types.ts:230](https://github.com/gl-pgege/kaboo-react/blob/main/src/types.ts#L230)
 
 Skip the request: the run resumes without an answer or an approval.
 
@@ -37,7 +37,7 @@ Skip the request: the run resumes without an answer or an approval.
 
 > **onResolve**: (`payload`) => `void`
 
-Defined in: [src/types.ts:181](https://github.com/gl-pgege/kaboo-react/blob/main/src/types.ts#L181)
+Defined in: [src/types.ts:228](https://github.com/gl-pgege/kaboo-react/blob/main/src/types.ts#L228)
 
 Resume the run with the user's answer/approval payload.
 
@@ -57,7 +57,7 @@ Resume the run with the user's answer/approval payload.
 
 > **reason**: `R`
 
-Defined in: [src/types.ts:179](https://github.com/gl-pgege/kaboo-react/blob/main/src/types.ts#L179)
+Defined in: [src/types.ts:226](https://github.com/gl-pgege/kaboo-react/blob/main/src/types.ts#L226)
 
 Why the run paused, and what input it needs.
 
@@ -67,7 +67,7 @@ Why the run paused, and what input it needs.
 
 > `optional` **toolCallId?**: `string`
 
-Defined in: [src/types.ts:189](https://github.com/gl-pgege/kaboo-react/blob/main/src/types.ts#L189)
+Defined in: [src/types.ts:236](https://github.com/gl-pgege/kaboo-react/blob/main/src/types.ts#L236)
 
 The interrupt's originating tool-call id, when available. Used to correlate
 the answered form with the durable tool-call card that renders the Q&A

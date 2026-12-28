@@ -11,6 +11,16 @@ gated tool call before it runs.
 
 ## Properties
 
+### card?
+
+> `optional` **card?**: `Record`\<`string`, `unknown`\>
+
+Defined in: [src/types.ts:104](https://github.com/gl-pgege/kaboo-react/blob/main/src/types.ts#L104)
+
+What the tool's service built for the person to see; its shape depends on `kind`.
+
+***
+
 ### expiresAt?
 
 > `optional` **expiresAt?**: `string`
@@ -18,6 +28,17 @@ gated tool call before it runs.
 Defined in: [src/types.ts:92](https://github.com/gl-pgege/kaboo-react/blob/main/src/types.ts#L92)
 
 ISO-8601 deadline; after it the request can only be dismissed.
+
+***
+
+### kind?
+
+> `optional` **kind?**: `string`
+
+Defined in: [src/types.ts:102](https://github.com/gl-pgege/kaboo-react/blob/main/src/types.ts#L102)
+
+What kind of request the tool's service sent: for example `tool-call`, or
+`script-run` for a whole command in a sandbox (see [ScriptRunCard](ScriptRunCard.md)).
 
 ***
 

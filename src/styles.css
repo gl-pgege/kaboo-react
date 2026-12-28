@@ -1374,3 +1374,18 @@
   font-weight: 500;
   opacity: 0.7;
 }
+
+/* Script run approval (kaboo-workspace): what one command will change. */
+.kaboo-script-card { margin-bottom: 10px; font-size: 13px; }
+.kaboo-script-section-title { font-weight: 600; margin-bottom: 4px; }
+.kaboo-script-changes { margin: 0 0 8px; padding-left: 18px; }
+.kaboo-script-change { margin-bottom: 6px; }
+.kaboo-script-change-name { font-weight: 500; }
+.kaboo-script-change-flags,
+.kaboo-script-change-repeat { display: block; color: var(--kaboo-muted, #6b7280); font-size: 12px; }
+.kaboo-script-input { margin-top: 4px; }
+.kaboo-script-input-title { font-size: 12px; color: var(--kaboo-muted, #6b7280); }
+.kaboo-script-input-preview,
+.kaboo-script-source { max-height: 220px; overflow: auto; white-space: pre; }
+.kaboo-script-reads { margin: 4px 0 0; padding-left: 18px; }
+.kaboo-script-file-name { font-size: 12px; margin-top: 6px; color: var(--kaboo-muted, #6b7280); }

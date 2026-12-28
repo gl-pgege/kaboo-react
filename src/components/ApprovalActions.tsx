@@ -103,6 +103,18 @@ function formatRemaining(ms: number): string {
   return hours < 48 ? `${hours} h` : `${Math.round(hours / 24)} days`;
 }
 
+/** Button labels for {@link ApprovalActions}; each defaults to the standard wording. */
+export interface ApprovalLabels {
+  /** Approves this call once (default "Approve"). */
+  approve?: string;
+  /** Approves for the rest of the conversation (default "Allow for this chat"). */
+  thread?: string;
+  /** Approves from now on (default "Always allow"). */
+  always?: string;
+  /** Opens the denial, with an optional reason (default "Deny"). */
+  deny?: string;
+}
+
 /**
  * The standard approval buttons: Approve, Allow for this chat and Always allow
  * (only the scopes offered, with "Applies to …" naming what they cover), Deny
@@ -124,8 +136,9 @@ function formatRemaining(ms: number): string {
  * }
  * ```
  */
-export function ApprovalActions(props: InterruptRendererProps<ApprovalReason>): ReactElement {
+export function ApprovalActions(props: InterruptRendererProps<ApprovalReason> & { labels?: ApprovalLabels }): ReactElement {
   const decision = useApprovalDecision(props);
+  const labels = { approve: "Approve", thread: "Allow for this chat", always: "Always allow", deny: "Deny", ...props.labels };
   const [denying, setDenying] = useState(false);
   const [why, setWhy] = useState("");
 
@@ -163,7 +176,7 @@ export function ApprovalActions(props: InterruptRendererProps<ApprovalReason>): 
         />
         <div className="kaboo-interrupt-actions">
           <button type="submit" className="kaboo-interrupt-btn kaboo-interrupt-btn-reject">
-            Deny
+            {labels.deny}
           </button>
           <button
             type="button"
@@ -177,7 +190,8 @@ export function ApprovalActions(props: InterruptRendererProps<ApprovalReason>): 
     );
   }
 
-  const covers = decision.scopes.length > 1 ? props.reason.subject?.label : undefined;
+  // A script run's chat-wide approval is described by its button; the subject would only repeat it.
+  const covers = decision.scopes.length > 1 && props.reason.kind !== "script-run" ? props.reason.subject?.label : undefined;
 
   return (
     <>
@@ -187,14 +201,14 @@ export function ApprovalActions(props: InterruptRendererProps<ApprovalReason>): 
           className="kaboo-interrupt-btn kaboo-interrupt-btn-approve"
           onClick={() => decision.approve("once")}
         >
-          Approve
+          {labels.approve}
         </button>
         {decision.scopes.includes("thread") && (
           <button
             className="kaboo-interrupt-btn kaboo-approval-scope kaboo-approval-scope-thread"
             onClick={() => decision.approve("thread")}
           >
-            Allow for this chat
+            {labels.thread}
           </button>
         )}
         {decision.scopes.includes("always") && (
@@ -202,14 +216,14 @@ export function ApprovalActions(props: InterruptRendererProps<ApprovalReason>): 
             className="kaboo-interrupt-btn kaboo-approval-scope kaboo-approval-scope-always"
             onClick={() => decision.approve("always")}
           >
-            Always allow
+            {labels.always}
           </button>
         )}
         <button
           className="kaboo-interrupt-btn kaboo-interrupt-btn-reject"
           onClick={() => setDenying(true)}
         >
-          Deny
+          {labels.deny}
         </button>
         {decision.expiresInMs !== null && (
           <span className="kaboo-approval-expiry">Expires in {formatRemaining(decision.expiresInMs)}</span>

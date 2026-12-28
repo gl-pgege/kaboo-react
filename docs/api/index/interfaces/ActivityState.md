@@ -4,7 +4,7 @@
 
 # Interface: ActivityState
 
-Defined in: [src/types.ts:311](https://github.com/gl-pgege/kaboo-react/blob/main/src/types.ts#L311)
+Defined in: [src/types.ts:358](https://github.com/gl-pgege/kaboo-react/blob/main/src/types.ts#L358)
 
 The full activity snapshot for a conversation: every [StreamGroup](StreamGroup.md)
 keyed by group id. This is what [useActivity](../functions/useActivity.md) exposes.
@@ -15,7 +15,7 @@ keyed by group id. This is what [useActivity](../functions/useActivity.md) expos
 
 > `optional` **errorByRun?**: `Record`\<`string`, [`RunError`](RunError.md)\>
 
-Defined in: [src/types.ts:337](https://github.com/gl-pgege/kaboo-react/blob/main/src/types.ts#L337)
+Defined in: [src/types.ts:384](https://github.com/gl-pgege/kaboo-react/blob/main/src/types.ts#L384)
 
 Why each failed run failed, keyed by AG-UI `runId`: the run's `RUN_ERROR`
 live, or the `kaboo.run_error` event kaboo-runtime puts in its place on
@@ -27,7 +27,7 @@ replay.
 
 > **groups**: `Record`\<`string`, [`StreamGroup`](StreamGroup.md)\>
 
-Defined in: [src/types.ts:313](https://github.com/gl-pgege/kaboo-react/blob/main/src/types.ts#L313)
+Defined in: [src/types.ts:360](https://github.com/gl-pgege/kaboo-react/blob/main/src/types.ts#L360)
 
 All activity groups for the current thread, keyed by group id.
 
@@ -37,7 +37,7 @@ All activity groups for the current thread, keyed by group id.
 
 > `optional` **toolOutcomes?**: `Record`\<`string`, [`ToolOutcome`](ToolOutcome.md)\>
 
-Defined in: [src/types.ts:331](https://github.com/gl-pgege/kaboo-react/blob/main/src/types.ts#L331)
+Defined in: [src/types.ts:378](https://github.com/gl-pgege/kaboo-react/blob/main/src/types.ts#L378)
 
 How each top-level tool call ended, keyed by tool-call id: the `status`,
 `error` and `fix` the workflow service puts in the metadata of its
@@ -49,7 +49,7 @@ How each top-level tool call ended, keyed by tool-call id: the `status`,
 
 > `optional` **traceByRun?**: `Record`\<`string`, `string`\>
 
-Defined in: [src/types.ts:325](https://github.com/gl-pgege/kaboo-react/blob/main/src/types.ts#L325)
+Defined in: [src/types.ts:372](https://github.com/gl-pgege/kaboo-react/blob/main/src/types.ts#L372)
 
 Per-run OpenTelemetry trace id (the run's root trace), keyed by AG-UI
 `runId`. Present only when the workflow service runs with telemetry
@@ -61,7 +61,7 @@ enabled. Use it to attach run-level feedback scores to the exact trace.
 
 > `optional` **usageByRun?**: `Record`\<`string`, [`TokenUsage`](TokenUsage.md)\>
 
-Defined in: [src/types.ts:319](https://github.com/gl-pgege/kaboo-react/blob/main/src/types.ts#L319)
+Defined in: [src/types.ts:366](https://github.com/gl-pgege/kaboo-react/blob/main/src/types.ts#L366)
 
 Per-run token usage rollup, keyed by AG-UI `runId`. Accumulated
 independently of groups so run totals include every agent completion —

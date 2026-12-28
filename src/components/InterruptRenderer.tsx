@@ -1,5 +1,6 @@
 import { useState, type ReactElement } from "react";
 import { ApprovalActions } from "./ApprovalActions";
+import { isScriptRunCard, ScriptRunCardView } from "./ScriptRunCard";
 import { ValueView } from "./ValueView";
 import { buildAnswerPayload, toFormQuestion } from "../formatters/askUser";
 import type {
@@ -21,8 +22,22 @@ function AlertIcon(): ReactElement {
   );
 }
 
+const SCRIPT_RUN_LABELS = { approve: "Run it", thread: "Always run scripts like this in this chat", deny: "Don't run" };
+
 function ApprovalVariant(props: InterruptRendererProps<ApprovalReason>): ReactElement {
   const { reason } = props;
+  if (reason.kind === "script-run" && isScriptRunCard(reason.card)) {
+    return (
+      <div className="kaboo-interrupt kaboo-interrupt-approval kaboo-interrupt-script">
+        <div className="kaboo-interrupt-header">
+          <AlertIcon />
+          <span className="kaboo-interrupt-message">{reason.card.title}</span>
+        </div>
+        <ScriptRunCardView card={reason.card} />
+        <ApprovalActions {...props} labels={SCRIPT_RUN_LABELS} />
+      </div>
+    );
+  }
   return (
     <div className="kaboo-interrupt kaboo-interrupt-approval">
       <div className="kaboo-interrupt-header">

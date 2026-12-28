@@ -242,7 +242,7 @@ aria-owns.
 
 ### aria-current?
 
-> `optional` **aria-current?**: `boolean` \| `"step"` \| `"true"` \| `"false"` \| `"date"` \| `"time"` \| `"page"` \| `"location"`
+> `optional` **aria-current?**: `boolean` \| `"true"` \| `"step"` \| `"false"` \| `"date"` \| `"time"` \| `"page"` \| `"location"`
 
 Defined in: node\_modules/@types/react/index.d.ts:2636
 

@@ -95,6 +95,53 @@ export interface ApprovalReason {
    * The host forwards the decision to that tool's service; a card needn't use it.
    */
   request?: string;
+  /**
+   * What kind of request the tool's service sent: for example `tool-call`, or
+   * `script-run` for a whole command in a sandbox (see {@link ScriptRunCard}).
+   */
+  kind?: string;
+  /** What the tool's service built for the person to see; its shape depends on `kind`. */
+  card?: Record<string, unknown>;
+}
+
+/**
+ * The card a sandbox's service sends with a `script-run` approval
+ * (kaboo-workspace): what one command will change, what it reads, the data it
+ * applies, and the command and scripts themselves.
+ */
+export interface ScriptRunCard {
+  /** The card's heading. */
+  title: string;
+  /** Each call in the command that changes data. */
+  changes: Array<{
+    /** The tool's command words, e.g. `products update-many`. */
+    command: string;
+    /** The operation it calls. */
+    operation: string;
+    /** What the operation does, in plain words. */
+    description?: string;
+    /** Flags written literally in the command, by name. */
+    flags: Record<string, string>;
+    /** Inside a loop, so it may run many times. */
+    repeated: boolean;
+    /** Where it was found: `command`, or a script's path. */
+    source: string;
+    /** A data file it applies, with its row count and first rows. */
+    input?: {
+      /** The file, relative to the agent's home folder. */
+      path: string;
+      /** How many rows it holds. */
+      rows: number;
+      /** Its first rows, as written. */
+      preview: string[];
+    };
+  }>;
+  /** The calls that only read, by command words. */
+  reads: string[];
+  /** The command as the agent wrote it. */
+  command: string;
+  /** Scripts the command runs, path → text. */
+  scripts: Record<string, string>;
 }
 
 /**

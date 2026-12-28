@@ -6,7 +6,7 @@
 
 > **ApprovalActions**(`props`): `ReactElement`
 
-Defined in: [src/components/ApprovalActions.tsx:127](https://github.com/gl-pgege/kaboo-react/blob/main/src/components/ApprovalActions.tsx#L127)
+Defined in: [src/components/ApprovalActions.tsx:139](https://github.com/gl-pgege/kaboo-react/blob/main/src/components/ApprovalActions.tsx#L139)
 
 The standard approval buttons: Approve, Allow for this chat and Always allow
 (only the scopes offered, with "Applies to …" naming what they cover), Deny
@@ -18,7 +18,7 @@ the same to keep the standard options.
 
 ### props
 
-[`InterruptRendererProps`](../interfaces/InterruptRendererProps.md)\<[`ApprovalReason`](../interfaces/ApprovalReason.md)\>
+[`InterruptRendererProps`](../interfaces/InterruptRendererProps.md)\<[`ApprovalReason`](../interfaces/ApprovalReason.md)\> & `object`
 
 ## Returns
 
