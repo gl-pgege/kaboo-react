@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.15.0]
+
+### Added
+
+- **Script run approvals.** An approval whose `kind` is `script-run` and whose `card` is a `ScriptRunCard` (sent by kaboo-workspace for a whole sandbox command) shows what the command will change in plain words, with the arguments written out, a note when a change sits in a loop, a preview of any data file it applies, what it reads, and the command and its scripts (collapsed). Its buttons read **Run it**, **Always run scripts like this in this chat** and **Don't run**. `ScriptRunCardView` and `isScriptRunCard` are exported for custom cards.
+- `ApprovalReason.kind` and `ApprovalReason.card`: what the tool's service sent with its approval request (kaboo-workflows 0.36.0 passes them through).
+- `ApprovalActions` takes `labels` to rename its buttons.
+
 ## [0.14.5]
 
 ### Changed
