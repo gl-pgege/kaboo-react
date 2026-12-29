@@ -4,7 +4,7 @@
 
 # Interface: DrillState
 
-Defined in: [src/types.ts:434](https://github.com/gl-pgege/kaboo-react/blob/main/src/types.ts#L434)
+Defined in: [src/types.ts:439](https://github.com/gl-pgege/kaboo-react/blob/main/src/types.ts#L439)
 
 Drill-down navigation state: the current path into the activity tree plus the
 actions to move through it. Exposed by [useDrill](../functions/useDrill.md).
@@ -15,7 +15,7 @@ actions to move through it. Exposed by [useDrill](../functions/useDrill.md).
 
 > **activeDrill**: `string` \| `null`
 
-Defined in: [src/types.ts:438](https://github.com/gl-pgege/kaboo-react/blob/main/src/types.ts#L438)
+Defined in: [src/types.ts:443](https://github.com/gl-pgege/kaboo-react/blob/main/src/types.ts#L443)
 
 The deepest group id in the path, or `null` at the root.
 
@@ -25,7 +25,7 @@ The deepest group id in the path, or `null` at the root.
 
 > **drillIn**: (`groupId`) => `void`
 
-Defined in: [src/types.ts:440](https://github.com/gl-pgege/kaboo-react/blob/main/src/types.ts#L440)
+Defined in: [src/types.ts:445](https://github.com/gl-pgege/kaboo-react/blob/main/src/types.ts#L445)
 
 Push a group id, descending one level.
 
@@ -45,7 +45,7 @@ Push a group id, descending one level.
 
 > **drillPath**: `string`[]
 
-Defined in: [src/types.ts:436](https://github.com/gl-pgege/kaboo-react/blob/main/src/types.ts#L436)
+Defined in: [src/types.ts:441](https://github.com/gl-pgege/kaboo-react/blob/main/src/types.ts#L441)
 
 Group ids from root to the current level.
 
@@ -55,7 +55,7 @@ Group ids from root to the current level.
 
 > **drillToLevel**: (`level`) => `void`
 
-Defined in: [src/types.ts:446](https://github.com/gl-pgege/kaboo-react/blob/main/src/types.ts#L446)
+Defined in: [src/types.ts:451](https://github.com/gl-pgege/kaboo-react/blob/main/src/types.ts#L451)
 
 Trim the path to `level` (0-based), jumping to a breadcrumb.
 
@@ -75,7 +75,7 @@ Trim the path to `level` (0-based), jumping to a breadcrumb.
 
 > **drillToRoot**: () => `void`
 
-Defined in: [src/types.ts:444](https://github.com/gl-pgege/kaboo-react/blob/main/src/types.ts#L444)
+Defined in: [src/types.ts:449](https://github.com/gl-pgege/kaboo-react/blob/main/src/types.ts#L449)
 
 Clear the path, returning to the root.
 
@@ -89,7 +89,7 @@ Clear the path, returning to the root.
 
 > **drillUp**: () => `void`
 
-Defined in: [src/types.ts:442](https://github.com/gl-pgege/kaboo-react/blob/main/src/types.ts#L442)
+Defined in: [src/types.ts:447](https://github.com/gl-pgege/kaboo-react/blob/main/src/types.ts#L447)
 
 Pop the last group id, ascending one level.
 

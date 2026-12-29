@@ -4,7 +4,7 @@
 
 # Interface: MessageMeta
 
-Defined in: [src/types.ts:411](https://github.com/gl-pgege/kaboo-react/blob/main/src/types.ts#L411)
+Defined in: [src/types.ts:416](https://github.com/gl-pgege/kaboo-react/blob/main/src/types.ts#L416)
 
 Durable per-message metadata, recovered from the run's event stream (the
 `kaboo.message_meta` CUSTOM event emitted by kaboo-runtime and event
@@ -17,7 +17,7 @@ reconnect — it survives reloads, unlike session-only registries.
 
 > `optional` **createdAt?**: `number`
 
-Defined in: [src/types.ts:413](https://github.com/gl-pgege/kaboo-react/blob/main/src/types.ts#L413)
+Defined in: [src/types.ts:418](https://github.com/gl-pgege/kaboo-react/blob/main/src/types.ts#L418)
 
 Wall-clock time the message was accepted/streamed, epoch milliseconds.
 
@@ -27,7 +27,7 @@ Wall-clock time the message was accepted/streamed, epoch milliseconds.
 
 > `optional` **references?**: `unknown`[]
 
-Defined in: [src/types.ts:418](https://github.com/gl-pgege/kaboo-react/blob/main/src/types.ts#L418)
+Defined in: [src/types.ts:423](https://github.com/gl-pgege/kaboo-react/blob/main/src/types.ts#L423)
 
 References the message was sent with (`state.kaboo_references` at run
 start), for rendering reference chips on replayed transcripts.
@@ -38,7 +38,7 @@ start), for rendering reference chips on replayed transcripts.
 
 > `optional` **runId?**: `string`
 
-Defined in: [src/types.ts:427](https://github.com/gl-pgege/kaboo-react/blob/main/src/types.ts#L427)
+Defined in: [src/types.ts:432](https://github.com/gl-pgege/kaboo-react/blob/main/src/types.ts#L432)
 
 The AG-UI run that produced this message, or for a user message the run
 that accepted it, derived from the event stream itself (the enclosing
