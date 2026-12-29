@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.15.1]
+
+### Fixed
+
+- A top-level tool call's label (the workflow service's `label`, from an MCP result's `kaboo_step.label`) is kept in its `ToolOutcome`, so a single agent's steps can say what they did; `useToolOutcome(id)?.label`. Before, labels were kept only for sub-agents' calls.
+
 ## [0.15.0]
 
 ### Added

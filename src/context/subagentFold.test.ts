@@ -42,6 +42,23 @@ describe("foldSubagentEvent top-level outcomes and run errors", () => {
     });
   });
 
+  it("keeps a top-level call's label, so a single agent's steps can say what they did", () => {
+    const state = fold([
+      { type: "RUN_STARTED", runId: "r1" },
+      {
+        type: "TOOL_CALL_RESULT",
+        toolCallId: "c1",
+        content: "done",
+        metadata: { status: "success", label: "Looking up your products" },
+      },
+      { type: "TOOL_CALL_RESULT", toolCallId: "c2", content: "done", metadata: { status: "success", label: "" } },
+    ]);
+    expect(state.toolOutcomes).toEqual({
+      c1: { status: "success", label: "Looking up your products" },
+      c2: { status: "success" },
+    });
+  });
+
   it("keeps why a run failed, live and from a replay", () => {
     const state = fold([
       { type: "RUN_STARTED", runId: "r1" },

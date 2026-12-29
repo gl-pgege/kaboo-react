@@ -392,6 +392,11 @@ export interface ToolOutcome {
   error?: string;
   /** What to do about it, when the tool said. */
   fix?: string;
+  /**
+   * What the call did, in the person's words, when the tool's result said
+   * (kaboo-workflows' `label`, from an MCP result's `kaboo_step.label`).
+   */
+  label?: string;
 }
 
 /** Why a run failed. */

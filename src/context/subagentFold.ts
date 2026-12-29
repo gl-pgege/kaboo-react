@@ -142,12 +142,13 @@ function failRun(state: ActivityState, runId: string | undefined, message: unkno
 }
 
 function recordOutcome(state: ActivityState, event: SubagentEvent): ActivityState {
-  const { status, error, fix } = event.metadata ?? {};
+  const { status, error, fix, label } = event.metadata ?? {};
   if (!event.toolCallId || (status !== "success" && status !== "error")) return state;
   const outcome = {
     status,
     ...(typeof error === "string" ? { error } : {}),
     ...(typeof fix === "string" ? { fix } : {}),
+    ...(typeof label === "string" && label ? { label } : {}),
   } as const;
   return { ...state, toolOutcomes: { ...state.toolOutcomes, [event.toolCallId]: outcome } };
 }
