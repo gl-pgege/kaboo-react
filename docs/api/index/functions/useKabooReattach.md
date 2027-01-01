@@ -6,7 +6,7 @@
 
 > **useKabooReattach**(`agentId?`): () => `Promise`\<`void`\>
 
-Defined in: src/hooks/useKabooReattach.ts:17
+Defined in: [src/hooks/useKabooReattach.ts:17](https://github.com/gl-pgege/kaboo-react/blob/main/src/hooks/useKabooReattach.ts#L17)
 
 Bring an open chat along to a run the server started (kaboo-runtime's runs started by events). A browser sitting
 on an idle thread isn't streaming, so it doesn't see such a run until it connects again; `reattach()` connects the
