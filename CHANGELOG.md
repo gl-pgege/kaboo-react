@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.16.0]
+
+### Added
+
+- **Background results in the chat** (kaboo-runtime 0.12's runs started by events):
+  - a message that opened a run events started (`message_meta.role: "event"`, or an `event:` id) renders as a quiet
+    result row, one line per event (`KabooEventRow`), instead of a speech bubble;
+  - a person's message that took waiting events with it (`kaboo.events_delivered`) shows "with N results: …" under
+    it (`KabooEventNote`);
+  - the `eventRow` slot words both (`EventRowContext`: `events`, `messageId`, `withMessage`), for a host's own
+    actions such as a Details link;
+  - `MessageMeta` gains `role`, `events` and `deliveredEvents`; `KabooEvent` and `EVENTS_DELIVERED_EVENT` are
+    exported.
+- **`composerTop` slot:** rendered above the message input by `KabooChatInput`, for a line saying what's running.
+- **`KabooTaskRow`:** a running piece of background work (spinner, label, start time) for a host's list.
+- **`useKabooReattach()`:** connects the open chat to its thread again when the host hears a run began there, so a
+  run the server started streams in; it replays only what the chat is missing and does nothing while a run is live.
+- `ToolStatusIcon` is exported.
+
 ## [0.15.1]
 
 ### Fixed
