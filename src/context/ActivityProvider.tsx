@@ -1,7 +1,7 @@
 import { useState, useEffect, createContext, type ReactNode, type ReactElement } from "react";
 import { useAgent } from "@copilotkit/react-core/v2";
-import type { ActivityState, MessageMeta, StreamGroup } from "../types";
-import { MessageMetaContext, MESSAGE_META_EVENT } from "./MessageMeta";
+import type { ActivityState, KabooEvent, MessageMeta, StreamGroup } from "../types";
+import { EVENTS_DELIVERED_EVENT, MessageMetaContext, MESSAGE_META_EVENT } from "./MessageMeta";
 import { foldSubagentEvent, newFoldMemory, type SubagentEvent } from "./subagentFold";
 
 const EMPTY: ActivityState = { groups: {} };
@@ -151,9 +151,16 @@ export function KabooActivityProvider({ agentId, structuredRenderers, throttleMs
         recordRunId((event as { parentMessageId?: string }).parentMessageId);
       },
       onCustomEvent: ({ event }) => {
+        if (event.name === EVENTS_DELIVERED_EVENT) {
+          const delivered = event.value as { messageId?: string; events?: KabooEvent[] } | undefined;
+          const messageId = delivered?.messageId;
+          if (!messageId || !Array.isArray(delivered?.events)) return;
+          setMessageMeta((prev) => ({ ...prev, [messageId]: { ...prev[messageId], deliveredEvents: delivered.events } }));
+          return;
+        }
         if (event.name !== MESSAGE_META_EVENT) return;
         const value = event.value as
-          | { messageId?: string; createdAt?: number; references?: unknown[] }
+          | { messageId?: string; createdAt?: number; references?: unknown[]; role?: string; events?: KabooEvent[] }
           | undefined;
         const messageId = value?.messageId;
         if (!messageId) return;
@@ -164,6 +171,8 @@ export function KabooActivityProvider({ agentId, structuredRenderers, throttleMs
             ...prev[messageId],
             ...(typeof value?.createdAt === "number" ? { createdAt: value.createdAt } : {}),
             ...(Array.isArray(value?.references) ? { references: value.references } : {}),
+            ...(typeof value?.role === "string" ? { role: value.role } : {}),
+            ...(Array.isArray(value?.events) ? { events: value.events } : {}),
           },
         }));
       },

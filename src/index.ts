@@ -3,14 +3,14 @@ export type {
   FormQuestion, ApprovalReason, FormReason, InterruptReason, ScriptRunCard,
   InterruptData, InterruptRendererProps, MessageMeta, TokenUsage,
   ApprovalScope, ApprovalSubject, ApprovalDecision, CustomRequestReason,
-  ToolOutcome, RunError,
+  ToolOutcome, RunError, KabooEvent,
 } from "./types";
 
 export { KabooActivityProvider, StructuredRenderersContext } from "./context/ActivityProvider";
 export type { KabooActivityProviderProps, StructuredRenderers } from "./context/ActivityProvider";
-export { useMessageMeta, MESSAGE_META_EVENT } from "./context/MessageMeta";
+export { useMessageMeta, EVENTS_DELIVERED_EVENT, MESSAGE_META_EVENT } from "./context/MessageMeta";
 export { KabooSlotsProvider, useKabooSlots } from "./context/KabooSlots";
-export type { KabooSlots, TurnFooterContext, SlotMessage } from "./context/KabooSlots";
+export type { EventRowContext, KabooSlots, TurnFooterContext, SlotMessage } from "./context/KabooSlots";
 export { useTurnGroups } from "./context/TurnBinding";
 export { DrillProvider } from "./context/DrillContext";
 export { KabooProvider } from "./context/KabooProvider";
@@ -33,6 +33,7 @@ export { useActivity, useToolOutcome } from "./hooks/useActivity";
 export { RUN_ERROR_EVENT } from "./context/subagentFold";
 export { useDrill } from "./hooks/useDrill";
 export { useKabooSend, useSkipOpenRequests } from "./hooks/useKabooSend";
+export { useKabooReattach } from "./hooks/useKabooReattach";
 export { useAgentPresence, useAgentState, useLiveToolCalls } from "./hooks/canvas";
 export type { AgentPresence, LiveToolCall } from "./hooks/canvas";
 export type { KabooSendOptions, KabooUserContent } from "./hooks/useKabooSend";
@@ -104,7 +105,8 @@ export { resolveTimelineTool, timelineToolUseId } from "./utils/timeline";
 export { ActivityPanel } from "./components/ActivityPanel";
 export { AgentCard } from "./components/AgentCard";
 export type { AgentCardProps } from "./components/AgentCard";
-export { ToolRow } from "./components/ToolRow";
+export { ToolRow, ToolStatusIcon } from "./components/ToolRow";
+export { KabooEventNote, KabooEventRow, KabooTaskRow } from "./components/EventRow";
 export { MiniTable } from "./components/MiniTable";
 export { GlassTabs } from "./components/GlassTabs";
 export { DrillDetailView } from "./components/DrillDetailView";

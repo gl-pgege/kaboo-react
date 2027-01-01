@@ -9,6 +9,12 @@ import type { MessageMeta } from "../types";
 export const MESSAGE_META_EVENT = "kaboo.message_meta";
 
 /**
+ * Name of the `CUSTOM` event kaboo-runtime stores when a person's message takes events that waited for them with it,
+ * carrying `{ messageId, events }`.
+ */
+export const EVENTS_DELIVERED_EVENT = "kaboo.events_delivered";
+
+/**
  * React context carrying {@link MessageMeta} keyed by message id. Populated by
  * {@link KabooActivityProvider} from the AG-UI event stream; read it via
  * {@link useMessageMeta}.

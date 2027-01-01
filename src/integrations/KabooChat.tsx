@@ -6,6 +6,7 @@ import {
   type CopilotChatInputProps,
 } from "@copilotkit/react-core/v2";
 import { useSkipOpenRequests } from "../hooks/useKabooSend";
+import { useKabooSlots } from "../context/KabooSlots";
 import { DrillDetailView } from "../components/DrillDetailView";
 import { GlassTabs } from "../components/GlassTabs";
 import { KabooMessageView } from "./KabooMessageView";
@@ -16,20 +17,25 @@ export type KabooChatProps = Partial<ComponentProps<typeof CopilotChat>>;
 /**
  * `<CopilotChat>`'s composer, sending so that a new message skips any open request: the requests are answered
  * first, then CopilotChat's own submit runs, so attachments, the queue and the run stay CopilotChat's. Pass it
- * as `input` with your own slots, such as `addMenuButton`.
+ * as `input` with your own slots, such as `addMenuButton`. The `composerTop` slot renders above it.
  */
 export function KabooChatInput(props: CopilotChatInputProps) {
   const config = useCopilotChatConfiguration();
   const skip = useSkipOpenRequests(config?.agentId);
+  const { composerTop } = useKabooSlots();
   const submit = props.onSubmitMessage;
+  const top = composerTop?.();
   return (
-    <CopilotChatInput
-      {...props}
-      onSubmitMessage={async (value) => {
-        await skip();
-        await submit?.(value);
-      }}
-    />
+    <>
+      {top ? <div className="kaboo-composer-top">{top}</div> : null}
+      <CopilotChatInput
+        {...props}
+        onSubmitMessage={async (value) => {
+          await skip();
+          await submit?.(value);
+        }}
+      />
+    </>
   );
 }
 

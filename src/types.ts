@@ -430,6 +430,34 @@ export interface MessageMeta {
    * attributed to the synthetic connect run.
    */
   runId?: string;
+  /**
+   * `"event"` when the message opened a run that events started (kaboo-runtime's `deliver`): a user-role message to
+   * the agent that isn't from the person, shown as a result row instead of a bubble.
+   */
+  role?: string;
+  /** The events an `"event"` message delivers. */
+  events?: KabooEvent[];
+  /** Events that waited for the person and went with this message of theirs (`kaboo.events_delivered`). */
+  deliveredEvents?: KabooEvent[];
+}
+
+/**
+ * Something that happened while no one was talking to the agent (a background task finishing), as kaboo-runtime
+ * delivers it.
+ */
+export interface KabooEvent {
+  /** Unique per event. */
+  id: string;
+  /** What kind of thing happened, in the host's terms (`task.finished`). */
+  kind: string;
+  /** One line for the person ("Checks passed for draft 3"). */
+  title: string;
+  /** What the agent was told to act on (a failing check's message). */
+  body?: string;
+  /** How it went, for the row's icon. */
+  status?: "passed" | "failed" | "couldnt" | "stopped";
+  /** Anything else the host sent with it (a task number, a link). */
+  data?: Record<string, unknown>;
 }
 
 /**

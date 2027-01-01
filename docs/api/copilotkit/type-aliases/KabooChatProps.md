@@ -6,6 +6,6 @@
 
 > **KabooChatProps** = `Partial`\<`ComponentProps`\<*typeof* `CopilotChat`\>\>
 
-Defined in: [src/integrations/KabooChat.tsx:14](https://github.com/gl-pgege/kaboo-react/blob/main/src/integrations/KabooChat.tsx#L14)
+Defined in: [src/integrations/KabooChat.tsx:15](https://github.com/gl-pgege/kaboo-react/blob/main/src/integrations/KabooChat.tsx#L15)
 
 Props for [KabooChat](../functions/KabooChat.md): anything `<CopilotChat>` takes.

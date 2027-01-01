@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach, vi } from "vitest";
 import { render, screen, act } from "@testing-library/react";
 import { useContext } from "react";
-import type { ActivityState } from "../types";
+import type { ActivityState, MessageMeta } from "../types";
 
 const { fakeAgent } = vi.hoisted(() => {
   type Sub = {
@@ -57,7 +57,7 @@ vi.mock("@copilotkit/react-core/v2", () => ({
 }));
 
 import { ActivityContext, KabooActivityProvider } from "./ActivityProvider";
-import { useMessageMeta, MESSAGE_META_EVENT } from "./MessageMeta";
+import { useMessageMeta, EVENTS_DELIVERED_EVENT, MESSAGE_META_EVENT } from "./MessageMeta";
 
 function Probe() {
   const { groups } = useContext<ActivityState>(ActivityContext);
@@ -376,6 +376,26 @@ describe("KabooActivityProvider — message metadata from the event stream", () 
       });
     });
     expect(screen.getByTestId("meta").textContent).toBe("u1:1000:1");
+  });
+
+  it("records a message opening a run events started, and events a person's message took with it", () => {
+    let seen: Record<string, MessageMeta> = {};
+    function Probe() {
+      seen = useMessageMeta();
+      return null;
+    }
+    render(
+      <KabooActivityProvider>
+        <Probe />
+      </KabooActivityProvider>,
+    );
+    const passed = { id: "task:7", kind: "task.finished", title: "Checks passed for draft 3", status: "passed" };
+    act(() => {
+      fakeAgent.emitCustom(MESSAGE_META_EVENT, { messageId: "event:1", role: "event", createdAt: 1000, events: [passed] });
+      fakeAgent.emitCustom(EVENTS_DELIVERED_EVENT, { messageId: "u2", events: [passed] });
+    });
+    expect(seen["event:1"]).toMatchObject({ role: "event", events: [passed] });
+    expect(seen["u2"]?.deliveredEvents).toEqual([passed]);
   });
 
   it("records assistant message times from TEXT_MESSAGE_START timestamps without clobbering meta", () => {

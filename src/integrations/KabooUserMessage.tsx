@@ -7,6 +7,7 @@ import { useReferences } from "../references/ReferencesProvider";
 import type { PendingReference } from "../references/types";
 import { useMessageMeta } from "../context/MessageMeta";
 import { useKabooSlots, type SlotMessage } from "../context/KabooSlots";
+import { KabooEventNote, KabooEventRow } from "../components/EventRow";
 
 const Bubble = CopilotChatUserMessage.MessageRenderer as unknown as (props: {
   content: ReactNode;
@@ -147,9 +148,19 @@ function asPendingReferences(refs: unknown[] | undefined): PendingReference[] {
 export function KabooUserMessage(props: CopilotChatUserMessageProps) {
   const { messageReferences } = useReferences();
   const messageMeta = useMessageMeta();
-  const { userMessageFooter } = useKabooSlots();
+  const { userMessageFooter, eventRow } = useKabooSlots();
   const message = props.message as { id?: string; content?: unknown } | undefined;
   const id = message?.id;
+  const meta = id ? messageMeta[id] : undefined;
+  // A message that opened a run events started isn't the person's: a quiet row, not a bubble.
+  if (meta?.role === "event" || id?.startsWith("event:")) {
+    const events = meta?.events ?? [];
+    return (
+      <div className="kaboo-event-message" data-message-id={id}>
+        {eventRow ? eventRow({ events, messageId: id!, withMessage: false }) : <KabooEventRow events={events} />}
+      </div>
+    );
+  }
   const sessionRefs = id ? messageReferences[id] : undefined;
   const objectRefs =
     sessionRefs && sessionRefs.length > 0
@@ -175,6 +186,11 @@ export function KabooUserMessage(props: CopilotChatUserMessageProps) {
         </div>
       )}
       <Bubble content={renderInline(content, inlineRefs)} className={className} />
+      {meta?.deliveredEvents && meta.deliveredEvents.length > 0 && (
+        <div className="kaboo-message-events">
+          {eventRow ? eventRow({ events: meta.deliveredEvents, messageId: id!, withMessage: true }) : <KabooEventNote events={meta.deliveredEvents} />}
+        </div>
+      )}
       {userMessageFooter && (
         <div className="kaboo-message-footer">
           {userMessageFooter(message as unknown as SlotMessage)}

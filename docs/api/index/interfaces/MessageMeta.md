@@ -23,6 +23,26 @@ Wall-clock time the message was accepted/streamed, epoch milliseconds.
 
 ***
 
+### deliveredEvents?
+
+> `optional` **deliveredEvents?**: [`KabooEvent`](KabooEvent.md)[]
+
+Defined in: [src/types.ts:441](https://github.com/gl-pgege/kaboo-react/blob/main/src/types.ts#L441)
+
+Events that waited for the person and went with this message of theirs (`kaboo.events_delivered`).
+
+***
+
+### events?
+
+> `optional` **events?**: [`KabooEvent`](KabooEvent.md)[]
+
+Defined in: [src/types.ts:439](https://github.com/gl-pgege/kaboo-react/blob/main/src/types.ts#L439)
+
+The events an `"event"` message delivers.
+
+***
+
 ### references?
 
 > `optional` **references?**: `unknown`[]
@@ -31,6 +51,17 @@ Defined in: [src/types.ts:423](https://github.com/gl-pgege/kaboo-react/blob/main
 
 References the message was sent with (`state.kaboo_references` at run
 start), for rendering reference chips on replayed transcripts.
+
+***
+
+### role?
+
+> `optional` **role?**: `string`
+
+Defined in: [src/types.ts:437](https://github.com/gl-pgege/kaboo-react/blob/main/src/types.ts#L437)
+
+`"event"` when the message opened a run that events started (kaboo-runtime's `deliver`): a user-role message to
+the agent that isn't from the person, shown as a result row instead of a bubble.
 
 ***
 

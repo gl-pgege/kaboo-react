@@ -225,6 +225,23 @@
 /* App-slot wrappers: the library adds no visuals, only stable hooks. */
 .kaboo-turn-footer { min-width: 0; }
 .kaboo-message-footer { min-width: 0; }
+.kaboo-composer-top { min-width: 0; }
+
+/* ── Background results: a quiet row (not a bubble) and the note under a person's message ── */
+.kaboo-event-message { min-width: 0; padding: 2px 0; }
+.kaboo-event-row {
+  display: grid; gap: 4px;
+  border-left: 3px solid var(--kaboo-border);
+  padding: 2px 0 2px 10px;
+  font-size: 12.5px; color: var(--kaboo-muted-fg);
+}
+.kaboo-event-line { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.kaboo-event-title { color: var(--kaboo-fg); overflow-wrap: anywhere; }
+.kaboo-message-events { display: flex; justify-content: flex-end; }
+.kaboo-event-note { font-size: 11.5px; color: var(--kaboo-muted-fg); text-align: right; }
+.kaboo-task-row { display: flex; align-items: center; gap: 8px; min-width: 0; font-size: 12.5px; }
+.kaboo-task-label { color: var(--kaboo-fg); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.kaboo-task-time { margin-left: auto; color: var(--kaboo-muted-fg); font-size: 11.5px; white-space: nowrap; }
 
 /* ── Tool Count ── */
 .kaboo-tool-count {

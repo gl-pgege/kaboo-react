@@ -1,5 +1,6 @@
 import { createContext, useContext, type ComponentType, type ReactNode } from "react";
 import type { GroupEntry } from "../utils/groups";
+import type { KabooEvent } from "../types";
 
 /**
  * A chat message as the slot renderers receive it (CopilotKit's message shape,
@@ -68,6 +69,27 @@ export interface KabooSlots {
    * Defaults to CopilotKit's streaming cursor.
    */
   runStartIndicator?: ComponentType;
+  /**
+   * Rendered in place of a message that opened a run events started (`withMessage: false`: the result row, not a
+   * bubble), and under a person's message that took waiting events with it (`withMessage: true`). Defaults to
+   * {@link KabooEventRow} and {@link KabooEventNote}; hosts add their own actions, such as a Details link.
+   */
+  eventRow?: (ctx: EventRowContext) => ReactNode;
+  /**
+   * Rendered above the message input, inside the composer area (e.g. a line saying what's running in the
+   * background). Nothing by default.
+   */
+  composerTop?: () => ReactNode;
+}
+
+/** Context handed to a {@link KabooSlots.eventRow} renderer. */
+export interface EventRowContext {
+  /** The events (kaboo-runtime's `KabooEvent`s). */
+  events: KabooEvent[];
+  /** The message they belong to. */
+  messageId: string;
+  /** `true` under a person's message that took them along; `false` as the row a run started by events opens with. */
+  withMessage: boolean;
 }
 
 const KabooSlotsContext = createContext<KabooSlots>({});

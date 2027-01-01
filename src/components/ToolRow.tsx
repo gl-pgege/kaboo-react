@@ -14,6 +14,7 @@ function formatDuration(startedAt?: number, endedAt?: number): string | null {
   return `${Math.floor(ms / 60_000)}m ${Math.floor((ms % 60_000) / 1000)}s`;
 }
 
+/** A step's status as a small icon: a spinner while it runs, then a tick, a cross or a ring. */
 export function ToolStatusIcon({ status }: { status: ToolCallMeta["status"] }) {
   if (status === "running") {
     return (
